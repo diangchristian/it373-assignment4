@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mt-8 space-y-12">
+    
+
+    <div>
+        <h1 class="text-3xl font-bold text-gray-900">Library</h1>
+        <p class="text-gray-600 mt-1">Browse all books and categories</p>
+    </div>
+
+    <!-- Categories-->
+    <section>
+        <h2 class="uppercase text-lg font-semibold text-gray-800 tracking-wide">Categories</h2>
+        <div class="flex flex-wrap gap-3 mt-4">
+            {% for category in categories %}
+                <div class="px-4 py-2 border border-gray-400/50 rounded-md text-gray-800 hover:border-gray-600 hover:text-gray-900 cursor-pointer transition">
+                    {{ category }}
+                </div>
+            {% empty %}
+                <p class="text-gray-500 text-sm mt-2">No categories available.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Books-->
+    <section>
+        <h2 class="uppercase text-lg font-semibold text-gray-800 tracking-wide">Books</h2>
+        <div class="divide-y divide-gray-300 mt-4">
+            {% for book in books %}
+                <div class="py-6 space-y-3">
+                    <h3 class="text-xl font-semibold text-gray-900">{{ book.title }}</h3>
+                    <p class="text-gray-700">Author: <span class="font-medium">{{ book.author }}</span></p>
+                    
+                    {% if book.category.all %}
+                        <div class="flex flex-wrap gap-3 mt-3">
+                            {% for category in book.category.all %}
+                                <span class="px-3 py-1 border border-gray-400/50 rounded-md text-sm text-gray-700 hover:border-gray-600 transition">
+                                    {{ category }}
+                                </span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                    
+                    <p class="text-sm text-gray-500 mt-2">Published: {{ book.published }}</p>
+                </div>
+            {% empty %}
+                <p class="text-gray-500 text-sm mt-2">No books available.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+</div>
+{% endblock content %}
